@@ -985,3 +985,12 @@ footer .lg {
   .fw, .fc { display: none; }   /* WhatsApp और Call वाले दोनों गोल बटन मोबाइल से हटे */
   #up { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }  /* ऊपर जाने वाला बटन नीचे आ जाएगा */
 }
+
+@media (min-width: 760px) {
+  :root { --hh: 70px; }                  /* ऊपर की पट्टी: 88px से 70px */
+  .lg img { height: 60px; }              /* लोगो भी उसी हिसाब से थोड़ा छोटा */
+  #hd .hb { padding: 9px 22px; }         /* Book Now बटन थोड़ा पतला */
+
+  /* हीरो का कंटेंट बीच से हटकर लेफ्ट कॉर्नर में */
+  .hero .w { max-width: none; margin: 0; padding-left: clamp(24px, 4vw, 64px); padding-right: 24px; }
+}
