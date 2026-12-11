@@ -994,3 +994,56 @@ footer .lg {
   /* हीरो का कंटेंट बीच से हटकर लेफ्ट कॉर्नर में */
   .hero .w { max-width: none; margin: 0; padding-left: clamp(24px, 4vw, 64px); padding-right: 24px; }
 }
+
+
+/* ===== Mobile fix: fixed bars + one-screen hero (desktop par koi asar nahi) ===== */
+@media (max-width: 759px) {
+  /* Side me khisakne wala overflow band: isi se dono bar hil/hat rahi thi */
+  html { overflow-x: hidden; }
+  body { overflow-x: clip; }
+  main, footer { overflow: hidden; }
+  .rl, .rr { transform: translateY(28px); }
+  .rv.in { transform: none; }
+  #dr { visibility: hidden; transition: transform .45s, visibility .45s; }
+  #dr.open { visibility: visible; }
+
+  /* Upar aur neeche ki bar hamesha fixed */
+  :root { --bbh: 56px; --sth: 132px; }
+  #hd { position: fixed; top: 0; left: 0; right: 0; }
+  .bb { position: fixed; left: 0; right: 0; bottom: 0; width: 100%; transform: none;
+        height: calc(var(--bbh) + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(var(--bbh) + env(safe-area-inset-bottom, 0px)); }
+
+  /* Hero + numbers = ek screen */
+  .hero {
+    min-height: calc(100vh - var(--hh) - var(--bbh) - var(--sth));
+    min-height: calc(100svh - var(--hh) - var(--bbh) - var(--sth) - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    padding: 18px 0;
+  }
+  .hero:before { background: linear-gradient(180deg, rgba(15,11,6,.45), rgba(15,11,6,.82) 55%, rgba(15,11,6,.9)); }
+  .hero .sl img { object-position: 65% 20%; }
+  .hero .bd { font-size: .76rem; padding: 4px 11px; margin-bottom: 10px; }
+  .hero h1 { font-size: clamp(1.85rem, 8.6vw, 2.5rem); }
+  .hero p { font-size: .88rem; line-height: 1.55; margin: 8px 0 12px; }
+  .hero .w > div:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 420px; }
+  .hero .b { justify-content: center; margin: 0; padding: 10px 12px; font-size: .86rem; }
+  .hero .b:last-child { grid-column: 1 / -1; }
+
+  /* Numbers: compact 2 x 2 */
+  .st { grid-template-columns: repeat(2, 1fr); grid-auto-rows: calc(var(--sth) / 2); }
+  .st div { display: flex; flex-direction: column; justify-content: center; padding: 4px 8px; font-size: .74rem; line-height: 1.3; }
+  .st b { font-size: 1.75rem; line-height: 1.1; }
+  .st div:nth-child(odd) { border-right: 1px solid #3a2c10; }
+  .st div:nth-child(-n+2) { border-bottom: 1px solid #3a2c10; }
+}
+
+/* Chhoti height wale phone */
+@media (max-width: 759px) and (max-height: 660px) {
+  :root { --sth: 112px; }
+  .hero { padding: 10px 0; }
+  .hero .bd { margin-bottom: 6px; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero p { font-size: .8rem; line-height: 1.45; margin: 6px 0 8px; }
+  .hero .b { padding: 7px 10px; }
+  .st b { font-size: 1.45rem; }
+}
